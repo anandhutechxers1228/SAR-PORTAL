@@ -1,0 +1,366 @@
+<!-- 
+Job Details Page - Shows full job information
+Website developed by Anandhu Mohan for the Alumni Relations Cell of a college.
+-->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+
+    body{
+        background-image: url('/images/logo_transparent1.png');
+        background-size: 70% auto;
+        background-position: center bottom 55%;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            background-image: url('/images/logo1.png');
+            background-position: center bottom 40%;
+        }
+    }
+
+    .job-details-container {
+        background-color: rgba(226, 229, 230, 0.9);
+        box-shadow: 0 0px 8px rgba(0, 0, 0, 0.6);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 20px auto;
+        max-width: 900px;
+    }
+
+    .job-header {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid rgba(38, 82, 164, 0.3);
+    }
+
+    .job-image-container {
+        flex-shrink: 0;
+    }
+
+    .job-detail-image {
+        width: 200px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .no-image-placeholder-detail {
+        width: 200px;
+        height: 150px;
+        background-color: rgba(38, 82, 164, 0.1);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgb(38, 82, 164);
+        font-size: 60px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .job-title-section h1 {
+        color: rgb(38, 82, 164);
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .job-title-section h2 {
+        color: #333;
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 0;
+    }
+
+    .job-details-content {
+        display: grid;
+        gap: 25px;
+    }
+
+    .job-detail-section {
+        background-color: rgba(255, 255, 255, 0.7);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid rgb(38, 82, 164);
+    }
+
+    .job-detail-section h3 {
+        color: rgb(38, 82, 164);
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .job-detail-section p {
+        color: #333;
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 0;
+        word-wrap: break-word;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .btn_action {
+        background-color: rgb(38, 82, 164);
+        color: white;
+        font-weight: 700;
+        border-radius: 10px;
+        padding: 12px 20px;
+        transition: background-color 0.3s ease;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+        font-size: 16px;
+        min-width: 120px;
+    }
+
+    .btn_action:hover {
+        background-color: rgb(123, 180, 230);
+        color: rgb(38, 82, 164);
+        text-decoration: none;
+    }
+
+    .btn_back {
+        background-color: #6c757d;
+    }
+
+    .btn_back:hover {
+        background-color: #5a6268;
+        color: white;
+    }
+
+    .image-delete-overlay {
+        position: relative;
+        display: inline-block;
+    }
+
+    .delete-image-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background: rgba(220, 53, 69, 0.8);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .delete-image-btn:hover {
+        background: rgba(220, 53, 69, 1);
+    }
+
+    @media (max-width: 768px) {
+        .job-header {
+            flex-direction: column;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .job-detail-image,
+        .no-image-placeholder-detail {
+            width: 150px;
+            height: 110px;
+        }
+
+        .no-image-placeholder-detail {
+            font-size: 40px;
+        }
+
+        .job-title-section h1 {
+            font-size: 24px;
+        }
+
+        .job-title-section h2 {
+            font-size: 20px;
+        }
+
+        .job-details-container {
+            margin: 10px;
+            padding: 20px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn_action {
+            width: 100%;
+            max-width: 200px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .job-detail-section {
+            padding: 15px;
+        }
+
+        .job-detail-section h3 {
+            font-size: 16px;
+        }
+
+        .job-detail-section p {
+            font-size: 14px;
+        }
+    }
+
+</style>
+
+<section class="container" style="padding-top: 180px; padding-bottom: 50px;">
+    <div class="job-details-container">
+        <div class="job-header">
+            <div class="job-image-container">
+                {{#if job.hasImage}}
+                    <div class="image-delete-overlay">
+                        <img class="job-detail-image" src="/job-images/{{job._id}}.jpg" alt="Company Image">
+                        <button class="delete-image-btn" onclick="deleteJobImage('{{job._id}}')" title="Delete Image">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                {{else}}
+                    <div class="no-image-placeholder-detail">
+                        <i class="fas fa-building"></i>
+                    </div>
+                {{/if}}
+            </div>
+            
+            <div class="job-title-section">
+                <h1>{{job.CompanyName}}</h1>
+                <h2>{{job.Jobrole}}</h2>
+            </div>
+        </div>
+
+        <div class="job-details-content">
+            {{#if job.CompanyDescription}}
+            <div class="job-detail-section">
+                <h3><i class="fas fa-building"></i> Company Description</h3>
+                <p>{{job.CompanyDescription}}</p>
+            </div>
+            {{/if}}
+
+            {{#if job.jobDescription}}
+            <div class="job-detail-section">
+                <h3><i class="fas fa-briefcase"></i> Job Description</h3>
+                <p>{{job.jobDescription}}</p>
+            </div>
+            {{/if}}
+
+            <div class="job-detail-section">
+                <h3><i class="fas fa-graduation-cap"></i> Eligibility</h3>
+                <p>{{job.Eligibility}}</p>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="javascript:void(0)" onclick="goBack()" class="btn_action btn_back">
+                <i class="fas fa-arrow-left"></i> Back to Jobs
+            </a>
+            <a href="javascript:void(0)" onclick="editJob('{{job._id}}')" class="btn_action">
+                <i class="fas fa-edit"></i> Edit Job
+            </a>
+            <a href="javascript:void(0)" onclick="viewRequests('{{job._id}}')" class="btn_action">
+                <i class="fas fa-users"></i> View Requests
+            </a>
+            <a href="javascript:void(0)" onclick="deleteJob('{{job._id}}')" class="btn_action" style="background-color: #dc3545;">
+                <i class="fas fa-trash"></i> Delete Job
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    function goBack() {
+        window.history.back();
+    }
+
+    function editJob(jobId) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/edit_job';
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'Jobid';
+        input.value = jobId;
+        form.appendChild(input);
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    function viewRequests(jobId) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/view_job_requests';
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'Jobid';
+        input.value = jobId;
+        form.appendChild(input);
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    function deleteJob(jobId) {
+        if (confirm("Do you want to delete this Job from the Portal?")) {
+            $.ajax({
+                url: '/delete-job-form-portal',
+                method: 'post',
+                data: {
+                    JoB: jobId,
+                },
+                success: function (response) {
+                    if (response.deleteJob) {
+                        alert('Job deleted successfully!');
+                        window.location.href = '/view-edit-delete-jobs';
+                    }
+                },
+                error: function() {
+                    alert('Error deleting job. Please try again.');
+                }
+            });
+        }
+    }
+
+    function deleteJobImage(jobId) {
+        if (confirm("Do you want to delete this Job image?")) {
+            $.ajax({
+                url: '/delete_jobimage_from_portal',
+                method: 'post',
+                data: {
+                    JoB: jobId,
+                },
+                success: function (response) {
+                    if (response.deleteJobImage) {
+                        location.reload(); // Reload to show updated image state
+                    }
+                },
+                error: function() {
+                    alert('Error deleting image. Please try again.');
+                }
+            });
+        }
+    }
+</script>
